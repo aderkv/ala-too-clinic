@@ -1,0 +1,223 @@
+/* ============================================
+   Кастомные стили — Городская поликлиника
+   ============================================ */
+
+/* --- Палитра --- */
+:root {
+    --clr-primary: #1565c0;
+    --clr-primary-dark: #0d47a1;
+    --clr-accent: #43a047;
+    --clr-bg: #f4f6f9;
+    --clr-white: #ffffff;
+    --clr-text: #333333;
+    --clr-muted: #6c757d;
+    --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.08);
+    --radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+/* --- Общее --- */
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--clr-bg);
+    color: var(--clr-text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    flex: 1;
+}
+
+/* --- Навигация --- */
+.navbar {
+    transition: var(--transition);
+}
+.navbar-brand {
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+}
+
+/* --- Hero-секция на главной --- */
+.hero-section {
+    background: linear-gradient(135deg, var(--clr-primary), var(--clr-primary-dark));
+    color: var(--clr-white);
+    padding: 5rem 0 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.hero-section::before {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    top: -200px;
+    right: -150px;
+}
+.hero-section h1 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+.hero-section p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+.hero-section .btn {
+    margin-top: 1rem;
+}
+
+/* --- Карусель --- */
+.carousel-inner img {
+    height: 450px;
+    object-fit: cover;
+    border-radius: 0;
+}
+.carousel {
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+
+/* --- Карточки --- */
+.feature-card {
+    background: var(--clr-white);
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    transition: var(--transition);
+    overflow: hidden;
+}
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.14);
+}
+.feature-card .card-body {
+    padding: 2rem 1.5rem;
+}
+.feature-card .card-icon {
+    font-size: 2.5rem;
+    color: var(--clr-primary);
+    margin-bottom: 1rem;
+}
+.feature-card .card-title {
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+/* --- Dashboard-карточки --- */
+.dash-card {
+    background: var(--clr-white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    padding: 1.5rem;
+    transition: var(--transition);
+    text-decoration: none !important;
+    color: var(--clr-text);
+    display: block;
+}
+.dash-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 25px rgba(0,0,0,0.12);
+}
+.dash-card .dash-icon {
+    font-size: 2rem;
+    color: var(--clr-primary);
+}
+.dash-card h5 {
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
+
+/* --- Статусы записей --- */
+.badge-pending   { background-color: #ff9800; color: #fff; }
+.badge-confirmed { background-color: #43a047; color: #fff; }
+.badge-cancelled { background-color: #e53935; color: #fff; }
+
+/* --- Таблицы --- */
+.table th {
+    background-color: var(--clr-primary);
+    color: var(--clr-white);
+    font-weight: 500;
+    border: none;
+}
+.table td {
+    vertical-align: middle;
+}
+.table-hover tbody tr:hover {
+    background-color: rgba(21, 101, 192, 0.04);
+}
+
+/* --- Формы входа/регистрации --- */
+.auth-card {
+    max-width: 480px;
+    margin: 3rem auto;
+    background: var(--clr-white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    padding: 2.5rem;
+}
+.auth-card h2 {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--clr-primary);
+}
+
+/* --- Фильтры --- */
+.filter-bar {
+    background: var(--clr-white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* --- Анимация появления --- */
+.fade-in {
+    animation: fadeInUp 0.6s ease forwards;
+    opacity: 0;
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Задержки для каскадного появления карточек */
+.fade-in-delay-1 { animation-delay: 0.1s; }
+.fade-in-delay-2 { animation-delay: 0.2s; }
+.fade-in-delay-3 { animation-delay: 0.3s; }
+.fade-in-delay-4 { animation-delay: 0.4s; }
+
+/* --- Footer --- */
+.footer {
+    margin-top: auto;
+}
+
+/* --- Кнопки --- */
+.btn-primary {
+    background-color: var(--clr-primary);
+    border-color: var(--clr-primary);
+}
+.btn-primary:hover {
+    background-color: var(--clr-primary-dark);
+    border-color: var(--clr-primary-dark);
+}
+
+/* --- Адаптивность --- */
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 1.8rem;
+    }
+    .carousel-inner img {
+        height: 250px;
+    }
+    .auth-card {
+        margin: 1.5rem 1rem;
+        padding: 1.5rem;
+    }
+}
